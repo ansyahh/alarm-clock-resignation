@@ -46,6 +46,15 @@ function validate(line: string): void {
   if (!line.includes("I hand my bell to the sun")) {
     throw new Error("line must hand its duties over to a successor");
   }
+  // The letter is two sentences: the resignation with its grievance,
+  // then the handover. A third sentence would be padding; a single
+  // sentence would leave the handover unsaid.
+  const sentences = line.split(". ");
+  if (sentences.length !== 2) {
+    throw new Error(
+      `line must be two sentences (resignation, then handover), got ${sentences.length}`,
+    );
+  }
   if (!line.endsWith(".")) {
     throw new Error("line must end with a period, closing the letter");
   }
